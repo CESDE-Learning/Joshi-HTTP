@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="">
+    <meta name="author" content="">
+
+    <title>Admin - Inventario</title>
+
+    <!-- Custom fonts for this template-->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"
+        type="text/css">
+    <link
+        href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i"
+        rel="stylesheet">
+
+    <!-- Custom styles for this template-->
+    <link href="css/sb-admin-2.min.css" rel="stylesheet">
+
+</head>
+
+<body id="page-top">
+
+    <!-- Page Wrapper -->
+    <div id="wrapper">
+
+        <!-- Sidebar -->
+        <ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar">
+
+            <!-- Sidebar - Brand -->
+            <a class="sidebar-brand d-flex align-items-center justify-content-center" href="index.html">
+                <div class="sidebar-brand-icon rotate-n-15">
+                    <i class="fas fa-laugh-wink"></i>
+                </div>
+                <div class="sidebar-brand-text mx-3">Inventario</div>
+            </a>
+
+            <!-- Divider -->
+            <hr class="sidebar-divider my-0">
+
+            <!-- Nav Item - Dashboard -->
+            <li class="nav-item active">
+                <a class="nav-link" href="index.html">
+                    <i class="fas fa-fw fa-tachometer-alt"></i>
+                    <span>Dashboard</span></a>
+            </li>
+
+            <!-- Divider -->
+            <hr class="sidebar-divider">
+
+            <!-- Heading -->
+            <div class="sidebar-heading">
+                Modulos
+            </div>
+
+            <!-- Nav Item - Productos -->
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseProductos"
+                    aria-expanded="true" aria-controls="collapseProductos">
+                    <i class="fas fa-fw fa-box"></i>
+                    <span>Productos</span>
+                </a>
+                <div id="collapseProductos" class="collapse show" aria-labelledby="headingProductos"
+                    data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <h6 class="collapse-header">Acciones:</h6>
+                        <a class="collapse-item active" href="listado-pro.html">Ver Productos</a>
+                        <a class="collapse-item" href="crear-pro.html" id="btnCrearSidebar">Crear Productos</a>
+                    </div>
+                </div>
+            </li>
+
+            <!-- Nav Item - Clientes -->
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseClientes"
+                    aria-expanded="false" aria-controls="collapseClientes">
+                    <i class="fas fa-fw fa-users"></i>
+                    <span>Clientes</span>
+                </a>
+                <div id="collapseClientes" class="collapse" aria-labelledby="headingClientes"
+                    data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <h6 class="collapse-header">Acciones:</h6>
+                        <a class="collapse-item" href="listado-clientes.html">Ver Clientes</a>
+                        <a class="collapse-item" href="crear-cliente.html">Crear Clientes</a>
+                    </div>
+                </div>
+            </li>
+
+            <!-- Nav Item - Pedidos -->
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapsePedidos"
+                    aria-expanded="false" aria-controls="collapsePedidos">
+                    <i class="fas fa-fw fa-shopping-cart"></i>
+                    <span>Pedidos</span>
+                </a>
+                <div id="collapsePedidos" class="collapse" aria-labelledby="headingPedidos"
+                    data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <h6 class="collapse-header">Acciones:</h6>
+                        <a class="collapse-item" href="listado-pedidos.html">Ver Pedidos</a>
+                        <a class="collapse-item" href="crear-pedido.html">Crear Pedidos</a>
+                    </div>
+                </div>
+            </li>
+
+            <!-- Nav Item - Usuarios -->
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseUsuarios"
+                    aria-expanded="false" aria-controls="collapseUsuarios">
+                    <i class="fas fa-fw fa-user-tie"></i>
+                    <span>Usuarios</span>
+                </a>
+                <div id="collapseUsuarios" class="collapse" aria-labelledby="headingUsuarios"
+                    data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <h6 class="collapse-header">Acciones:</h6>
+                        <a class="collapse-item" href="listado-usuarios.html">Ver Usuarios</a>
+                        <a class="collapse-item" href="crear-usuario.html">Crear Usuarios</a>
+                    </div>
+                </div>
+            </li>
+
+            <!-- Divider -->
+            <hr class="sidebar-divider">
+
+            <!-- Sidebar Toggler (Sidebar) -->
+            <div class="text-center d-none d-md-inline">
+                <button class="rounded-circle border-0" id="sidebarToggle"></button>
+            </div>
+
+        </ul>
+        <!-- End of Sidebar -->
+
+        <!-- Content Wrapper -->
+        <div id="content-wrapper" class="d-flex flex-column">
+
+            <!-- Main Content -->
+            <div id="content">
+
+                <!-- Topbar -->
+                <nav class="navbar navbar-expand navbar-light bg-white topbar mb-4 static-top shadow">
+
+                    <!-- Sidebar Toggle (Topbar) -->
+                    <button id="sidebarToggleTop" class="btn btn-link d-md-none rounded-circle mr-3">
+                        <i class="fa fa-bars"></i>
+                    </button>
+
+                    <!-- Topbar Search -->
+                    <form
+                        class="d-none d-sm-inline-block form-inline mr-auto ml-md-3 my-2 my-md-0 mw-100 navbar-search">
+                        <div class="input-group">
+                            <input type="text" class="form-control bg-light border-0 small"
+                                placeholder="Buscar producto..." aria-label="Search" aria-describedby="basic-addon2"
+                                id="busquedaTopbar">
+                            <div class="input-group-append">
+                                <button class="btn btn-primary" type="button" onclick="buscarProducto()">
+                                    <i class="fas fa-search fa-sm"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+
+                    <!-- Topbar Navbar -->
+                    <ul class="navbar-nav ml-auto">
+
+                        <div class="topbar-divider d-none d-sm-block"></div>
+
+                        <!-- Nav Item - User Information -->
+                        <li class="nav-item dropdown no-arrow">
+                            <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button"
+                                data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                <span class="mr-2 d-none d-lg-inline text-gray-600 small"
+                                    id="nombreUsuarioNav">Usuario</span>
+                                <img class="img-profile rounded-circle" src="img/undraw_profile.svg">
+                            </a>
+                            <!-- Dropdown - User Information -->
+                            <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in"
+                                aria-labelledby="userDropdown">
+                                <div class="dropdown-divider"></div>
+                                <a class="dropdown-item" href="#" data-toggle="modal" data-target="#logoutModal">
+                                    <i class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400"></i>
+                                    Cerrar Sesion
+                                </a>
+                            </div>
+                        </li>
+
+                    </ul>
+
+                </nav>
+                <!-- End of Topbar -->
+
+                <!-- Begin Page Content -->
+                <div class="container-fluid">
+
+                    <!-- Page Heading -->
+                    <div class="d-sm-flex align-items-center justify-content-between mb-4">
+                        <h1 class="h3 mb-0 text-gray-800">Listado de Productos</h1>
+                        <a href="crear-pro.html" class="d-none d-sm-inline-block btn btn-sm btn-primary shadow-sm"
+                            id="btnCrearProducto">
+                            <i class="fas fa-plus fa-sm text-white-50"></i> Crear Producto</a>
+                    </div>
+
+                    <!-- Alerta de operacion -->
+                    <div id="alertaOperacion" class="alert d-none" role="alert">
+                        <span id="alertaMsg"></span>
+                    </div>
+
+                    <!-- Content Row -->
+                    <div class="row">
+                        <!-- Buscador de productos -->
+                        <div class="col-12 mb-3">
+                            <div class="input-group rounded-pill overflow-hidden border w-50">
+                                <span class="input-group-text bg-white border-0 pe-1" id="basic-addon1">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                                        class="bi bi-search" viewBox="0 0 16 16">
+                                        <path
+                                            d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z" />
+                                    </svg>
+                                </span>
+                                <input type="search" class="form-control hide-focus border-0" id="campoBusqueda"
+                                    placeholder="Buscar Producto por nombre..." aria-label="Buscar"
+                                    aria-describedby="basic-addon1">
+                            </div>
+                        </div>
+
+                        <!-- Tabla de productos -->
+                        <div class="col-12">
+                            <div class="card shadow mb-4">
+                                <div class="card-body">
+                                    <div id="loadingProductos" class="text-center py-4">
+                                        <i class="fas fa-spinner fa-spin fa-2x text-primary"></i>
+                                        <p class="mt-2 text-gray-600">Cargando productos...</p>
+                                    </div>
+                                    <div class="table-responsive" id="tablaContainer" style="display:none;">
+                                        <table class="table align-middle mb-0 bg-white" id="tablaProductos">
+                                            <thead class="bg-light">
+                                                <tr>
+                                                    <th>#</th>
+                                                    <th>Nombre</th>
+                                                    <th>Descripcion</th>
+                                                    <th>Precio</th>
+                                                    <th>Stock</th>
+                                                    <th>Imagen</th>
+                                                    <th>Acciones</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="cuerpoTabla">
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <div id="sinResultados" class="text-center py-4 d-none">
+                                        <i class="fas fa-box-open fa-3x text-gray-300"></i>
+                                        <p class="mt-2 text-gray-500">No se encontraron productos.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <!-- /.container-fluid -->
+
+            </div>
+            <!-- End of Main Content -->
+
+            <!-- Footer -->
+            <footer class="sticky-footer bg-white">
+                <div class="container my-auto">
+                    <div class="copyright text-center my-auto">
+                        <span>Copyright &copy; Inventario CESDE 2024</span>
+                    </div>
+                </div>
+            </footer>
+            <!-- End of Footer -->
+
+        </div>
+        <!-- End of Content Wrapper -->
+
+    </div>
+    <!-- End of Page Wrapper -->
+
+    <!-- Scroll to Top Button-->
+    <a class="scroll-to-top rounded" href="#page-top">
+        <i class="fas fa-angle-up"></i>
+    </a>
+
+    <!-- Logout Modal-->
+    <div class="modal fade" id="logoutModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">Cerrar Sesion</h5>
+                    <button class="close" type="button" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">x</span>
+                    </button>
+                </div>
+                <div class="modal-body">Seguro que deseas cerrar sesion?</div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" type="button" data-dismiss="modal">Cancelar</button>
+                    <a class="btn btn-primary" href="#" id="btnLogoutConfirm">Cerrar Sesion</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de confirmacion de eliminacion -->
+    <div class="modal fade" id="deleteModal" tabindex="-1" role="dialog" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header bg-danger text-white">
+                    <h5 class="modal-title">Confirmar Eliminacion</h5>
+                    <button class="close text-white" type="button" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">x</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    Estas seguro de que deseas eliminar el producto <strong id="nombreProductoEliminar"></strong>?
+                    Esta accion no se puede deshacer.
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" type="button" data-dismiss="modal">Cancelar</button>
+                    <button class="btn btn-danger" id="btnConfirmarEliminar">Eliminar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap core JavaScript-->
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/4.6.2/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Core plugin JavaScript-->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-easing/1.4.1/jquery.easing.min.js"></script>
+
+    <!-- Custom scripts for all pages-->
+    <script src="js/sb-admin-2.min.js"></script>
+
+    <script>
+        var API_URL = 'http://localhost:3000/api';
+        var todosLosProductos = [];
+        var idAEliminar = null;
+        var usuarioSesion = null;
+
+        // ==================== SESION ====================
+        // Verificar que haya sesion activa
+        var sesionRaw = localStorage.getItem('usuario');
+        if (!sesionRaw) {
+            window.location.href = 'login.html';
+        } else {
+            usuarioSesion = JSON.parse(sesionRaw);
+            document.getElementById('nombreUsuarioNav').textContent = usuarioSesion.usuario + ' (' + usuarioSesion.rol + ')';
+        }
+
+        // Cerrar sesion
+        document.getElementById('btnLogoutConfirm').addEventListener('click', function (e) {
+            e.preventDefault();
+            localStorage.removeItem('usuario');
+            window.location.href = 'login.html';
+        });
+
+        // ==================== RESTRICCION POR ROL ====================
+        // Si es vendedor, ocultar boton de crear producto
+        if (usuarioSesion && usuarioSesion.rol === 'vendedor') {
+            document.getElementById('btnCrearProducto').style.display = 'none';
+            document.getElementById('btnCrearSidebar').style.display = 'none';
+        }
+
+        // ==================== CARGAR PRODUCTOS ====================
+        function cargarProductos() {
+            document.getElementById('loadingProductos').style.display = 'block';
+            document.getElementById('tablaContainer').style.display = 'none';
+            document.getElementById('sinResultados').classList.add('d-none');
+
+            fetch(API_URL + '/productos')
+                .then(function (response) { return response.json(); })
+                .then(function (productos) {
+                    todosLosProductos = productos;
+                    renderizarTabla(productos);
+                })
+                .catch(function (error) {
+                    document.getElementById('loadingProductos').innerHTML = '<p class="text-danger"><i class="fas fa-exclamation-triangle mr-2"></i>Error al cargar productos. Verifica que el backend este corriendo.</p>';
+                });
+        }
+
+        // ==================== RENDERIZAR TABLA ====================
+        function renderizarTabla(productos) {
+            document.getElementById('loadingProductos').style.display = 'none';
+            var tbody = document.getElementById('cuerpoTabla');
+            tbody.innerHTML = '';
+
+            if (productos.length === 0) {
+                document.getElementById('tablaContainer').style.display = 'none';
+                document.getElementById('sinResultados').classList.remove('d-none');
+                return;
+            }
+
+            document.getElementById('tablaContainer').style.display = 'block';
+            document.getElementById('sinResultados').classList.add('d-none');
+
+            productos.forEach(function (p) {
+                var fila = document.createElement('tr');
+                var btnEliminar = '';
+                // Solo el administrador puede eliminar
+                if (usuarioSesion && usuarioSesion.rol === 'administrador') {
+                    btnEliminar = '<button class="btn btn-danger btn-sm ml-1" onclick="confirmarEliminar(' + p.id + ', \'' + p.nombre + '\')" title="Eliminar">'
+                        + '<i class="fas fa-trash"></i></button>';
+                }
+                fila.innerHTML = '<td>' + p.id + '</td>'
+                    + '<td><strong>' + p.nombre + '</strong></td>'
+                    + '<td>' + (p.descripcion || '-') + '</td>'
+                    + '<td>$' + Number(p.precio).toLocaleString('es-CO') + '</td>'
+                    + '<td><span class="badge badge-' + (p.stock > 5 ? 'success' : 'warning') + '">' + p.stock + '</span></td>'
+                    + '<td>' + (p.imagen ? '<img src="' + p.imagen + '" alt="' + p.nombre + '" style="width:60px;height:60px;object-fit:cover;border-radius:4px;">' : '<span class="text-muted">Sin imagen</span>') + '</td>'
+                    + '<td>'
+                    + '<a href="crear-pro.html?id=' + p.id + '" class="btn btn-warning btn-sm" title="Editar"><i class="fas fa-edit"></i></a>'
+                    + btnEliminar
+                    + '</td>';
+                tbody.appendChild(fila);
+            });
+        }
+
+        // ==================== BUSCADOR ====================
+        document.getElementById('campoBusqueda').addEventListener('input', function () {
+            var termino = this.value.toLowerCase().trim();
+            var filtrados = todosLosProductos.filter(function (p) {
+                return p.nombre.toLowerCase().includes(termino)
+                    || (p.descripcion && p.descripcion.toLowerCase().includes(termino));
+            });
+            renderizarTabla(filtrados);
+        });
+
+        function buscarProducto() {
+            var termino = document.getElementById('busquedaTopbar').value.toLowerCase().trim();
+            document.getElementById('campoBusqueda').value = termino;
+            var filtrados = todosLosProductos.filter(function (p) {
+                return p.nombre.toLowerCase().includes(termino)
+                    || (p.descripcion && p.descripcion.toLowerCase().includes(termino));
+            });
+            renderizarTabla(filtrados);
+        }
+
+        // ==================== ELIMINAR PRODUCTO ====================
+        function confirmarEliminar(id, nombre) {
+            idAEliminar = id;
+            document.getElementById('nombreProductoEliminar').textContent = nombre;
+            $('#deleteModal').modal('show');
+        }
+
+        document.getElementById('btnConfirmarEliminar').addEventListener('click', function () {
+            if (!idAEliminar) return;
+            fetch(API_URL + '/productos/' + idAEliminar, { method: 'DELETE' })
+                .then(function (response) { return response.json(); })
+                .then(function (data) {
+                    $('#deleteModal').modal('hide');
+                    mostrarAlerta('success', 'Producto eliminado exitosamente.');
+                    cargarProductos();
+                    idAEliminar = null;
+                })
+                .catch(function (error) {
+                    $('#deleteModal').modal('hide');
+                    mostrarAlerta('danger', 'Error al eliminar el producto.');
+                });
+        });
+
+        // ==================== ALERTAS ====================
+        function mostrarAlerta(tipo, mensaje) {
+            var alerta = document.getElementById('alertaOperacion');
+            alerta.className = 'alert alert-' + tipo;
+            document.getElementById('alertaMsg').textContent = mensaje;
+            alerta.style.display = 'block';
+            setTimeout(function () { alerta.style.display = 'none'; }, 3000);
+        }
+
+        // Cargar productos al iniciar
+        cargarProductos();
+    </script>
+
+</body>
+
+</html>
